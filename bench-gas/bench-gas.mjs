@@ -37,7 +37,7 @@ async function main() {
     chainId: addr.chainId,
     client: client || 'ganache',
     solc: '0.8.26',
-    contracts: 'MinimalGovernance, DecisionRegistry, Groth16Verifier',
+    contracts: 'MinimalGovernance, DecisionRegistry, Groth16Verifier, AcceptanceGate',
     ethers: ethers.version,
     node: process.version,
     runs: RUNS,
@@ -58,7 +58,6 @@ async function main() {
   const nm1 = new ethers.NonceManager(m1);
   const gov0 = new ethers.Contract(addr.governance, govAbi, nm0);
   const gov1 = new ethers.Contract(addr.governance, govAbi, nm1);
-  const reg0 = new ethers.Contract(addr.registry, ABI.registry, nm0);
 
   async function txWait(mgr, send) {
     try { return await (await send()).wait(); }
@@ -88,35 +87,72 @@ async function main() {
     const vr = await txWait(nm1, () => gov1.vote(id));
     push('vote', run, vr.gasUsed, { input: `id=${id.toString()}` });
 
-    // record(bytes32,bool): fresh stmtHash so we never hit the replay guard (409/revert).
-    const stmtHash = randHash();
-    const rr = await txWait(nm0, () => reg0.record(stmtHash, true));
-    push('record', run, rr.gasUsed, { input: `stmtHash=${stmtHash}, outcome=true` });
+    // The registry write is no longer reachable on its own: record() reverts for every
+    // caller except the AcceptanceGate. The measurable operation is verifyAndRecord, which
+    // does the pairing check + CLASS A/C public-input checks + the write in one tx. It needs
+    // a distinct valid proof per run (the replay guard rejects a repeated stmtHash), so it is
+    // measured below from a batch fixture rather than with a random hash here.
 
     if (run === 0) {
       example.propose = { policyHash: hash };
       example.vote = { id: id.toString() };
-      example.record = { stmtHash, outcome: true };
+
     }
   }
   env.inputs = example;
 
-  // verifyProof gas — constant-cost headline. Only if a real proof fixture is present.
+  // ── Proof-path gas ──────────────────────────────────────────────────────────
+  // Three figures the paper separates:
+  //   verifyProof      the Groth16 pairing check alone (view; constant in circuit size)
+  //   previewChecks    CLASS A + CLASS C alone (view)
+  //   verifyAndRecord  the full write path: pairing + checks + registry write
+  //
+  // batch.json holds distinct valid proofs (one per run) because the replay guard rejects a
+  // repeated stmtHash, so each run must write a fresh decision to a cold storage slot.
+  const asCalldata = (proof) => ({
+    pA: [proof.pi_a[0], proof.pi_a[1]],
+    pB: [[proof.pi_b[0][1], proof.pi_b[0][0]], [proof.pi_b[1][1], proof.pi_b[1][0]]],
+    pC: [proof.pi_c[0], proof.pi_c[1]],
+  });
+
+  const batchPath = join(__dir, 'fixtures', 'batch.json');
   const proofPath = join(__dir, 'fixtures', 'proof.json');
   const pubPath = join(__dir, 'fixtures', 'public.json');
-  if (existsSync(proofPath) && existsSync(pubPath)) {
+
+  if (existsSync(batchPath)) {
+    const batch = JSON.parse(readFileSync(batchPath, 'utf8'));
+    const verifier = new ethers.Contract(addr.verifier, ABI.verifier, prov);
+    const gateView = new ethers.Contract(addr.gate, ABI.gate, prov);
+    const gate = new ethers.Contract(addr.gate, ABI.gate, nm0);
+
+    const n = Math.min(RUNS, batch.length);
+    if (batch.length < RUNS) {
+      console.warn(`[gas] batch has ${batch.length} proofs, running ${n} of ${RUNS} requested`);
+    }
+    for (let run = 0; run < n; run++) {
+      const { proof, publicSignals } = batch[run];
+      const { pA, pB, pC } = asCalldata(proof);
+      push('verifyProof', run, await verifier.verifyProof.estimateGas(pA, pB, pC, publicSignals));
+      push('previewChecks', run, await gateView.previewChecks.estimateGas(publicSignals));
+      const rr = await txWait(nm0, () => gate.verifyAndRecord(pA, pB, pC, publicSignals));
+      push('verifyAndRecord', run, rr.gasUsed);
+      if (run === 0) example.verifyAndRecord = { stmtHash: publicSignals[1], outcome: publicSignals[0] };
+    }
+  } else if (existsSync(proofPath) && existsSync(pubPath)) {
+    // Legacy single-proof fixture: the view measurements still work, the write path cannot
+    // be repeated (one proof = one recordable stmtHash).
     const proof = JSON.parse(readFileSync(proofPath, 'utf8'));
     const pub = JSON.parse(readFileSync(pubPath, 'utf8'));
-    const pA = [proof.pi_a[0], proof.pi_a[1]];
-    const pB = [[proof.pi_b[0][1], proof.pi_b[0][0]], [proof.pi_b[1][1], proof.pi_b[1][0]]];
-    const pC = [proof.pi_c[0], proof.pi_c[1]];
+    const { pA, pB, pC } = asCalldata(proof);
     const verifier = new ethers.Contract(addr.verifier, ABI.verifier, prov);
+    const gateView = new ethers.Contract(addr.gate, ABI.gate, prov);
     for (let run = 0; run < RUNS; run++) {
-      const gas = await verifier.verifyProof.estimateGas(pA, pB, pC, pub);
-      push('verifyProof', run, gas);
+      push('verifyProof', run, await verifier.verifyProof.estimateGas(pA, pB, pC, pub));
+      push('previewChecks', run, await gateView.previewChecks.estimateGas(pub));
     }
+    console.warn('[gas] single-proof fixture — verifyAndRecord skipped (needs fixtures/batch.json).');
   } else {
-    console.warn('[gas] no proof fixture — skipping verifyProof gas (see README to generate one).');
+    console.warn('[gas] no proof fixture — skipping proof-path gas (see README to generate one).');
   }
 
   writeCsv(join(__dir, '..', 'results', 'gas.csv'), rows);
