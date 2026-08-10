@@ -3,22 +3,22 @@
   "chainId": 31338,
   "client": "Ganache/v7.9.2/EthereumJS TestRPC/v7.9.2/ethereum-js",
   "solc": "0.8.26",
-  "contracts": "MinimalGovernance, DecisionRegistry, Groth16Verifier",
+  "contracts": "MinimalGovernance, DecisionRegistry, Groth16Verifier, AcceptanceGate",
   "ethers": "6.17.0",
   "node": "v20.11.0",
-  "runs": 10,
-  "at": "2026-08-03T15:36:15.962Z",
+  "runs": 20,
+  "at": "2026-08-10T07:12:10.698Z",
   "note": "Gas is deterministic — fixed by the contract bytecode + EVM rules, independent of the host machine.",
   "inputs": {
     "propose": {
-      "policyHash": "0x40378eb80b6b41380c3f35487b8a40bfd2f10696b5686dc79e6d9f3f6b29b07d"
+      "policyHash": "0xa85e21e53697a7c4c2df08a4a494ab3cd9f285f3f7d8ef482d87be93a0ed935d"
     },
     "vote": {
-      "id": "66"
+      "id": "4"
     },
-    "record": {
-      "stmtHash": "0xafb9f9295827df7685bbffcdf18e1db4c8e2ff24beaa1d2aa2cba1fbb7309843",
-      "outcome": true
+    "verifyAndRecord": {
+      "stmtHash": "2516609834087029816190567344487683352894965914320980340852917384924146881335",
+      "outcome": "1"
     }
   }
 }
