@@ -1,24 +1,52 @@
 {
-  "chain": "dedicated local EVM (ehealth-evm)",
-  "chainId": 31338,
-  "client": "Ganache/v7.9.2/EthereumJS TestRPC/v7.9.2/ethereum-js",
-  "solc": "0.8.26",
-  "contracts": "MinimalGovernance, DecisionRegistry, Groth16Verifier, AcceptanceGate",
-  "ethers": "6.17.0",
-  "node": "v20.11.0",
-  "runs": 20,
-  "at": "2026-08-10T07:12:10.698Z",
-  "note": "Gas is deterministic — fixed by the contract bytecode + EVM rules, independent of the host machine.",
-  "inputs": {
-    "propose": {
-      "policyHash": "0xa85e21e53697a7c4c2df08a4a494ab3cd9f285f3f7d8ef482d87be93a0ed935d"
-    },
-    "vote": {
-      "id": "4"
-    },
-    "verifyAndRecord": {
-      "stmtHash": "2516609834087029816190567344487683352894965914320980340852917384924146881335",
-      "outcome": "1"
+  "note": "Provenance for results/gas.csv, gas-decomposition.csv and gas-hash-scaling.csv. All three come from ONE execution against ONE stack version; no rows merged from earlier runs.",
+  "at": "2026-08-10T08:24:30.461048+00:00",
+  "evm": {
+    "client": "ganache (in-process, ehealth-evm)",
+    "chainId": 31338,
+    "calldata_pricing": "post-Istanbul: 16 gas/non-zero byte, 4 gas/zero byte (validated by a 360-gas residual on a 474,557-gas transaction)"
+  },
+  "solc": {
+    "version": "0.8.26+commit.8a97fa7a",
+    "optimizer": true,
+    "runs": 200
+  },
+  "dao": {
+    "members": 3,
+    "threshold": 2,
+    "quorumPercent": 60,
+    "note": "propose/vote are measured under THIS configuration; settlement cost grows with DAO size, so the figures are not transferable to another k-of-n"
+  },
+  "method": {
+    "decomposition": "gasleft() deltas at stage boundaries in bench-gas/contracts/GasProbe.sol \u2014 a mirror of the deployed AcceptanceGate/DecisionRegistry, deployed on the same chain, reading the same live verifier and governance state, writing to its own registry instance (the production registry accepts only the production gate)",
+    "instrumentation": "every proof is sent through BOTH the real gate and the probe; both totals are reported and their difference IS the instrumentation overhead (measured, not assumed)",
+    "runs": 20,
+    "proofs": "20 distinct live proofs, one per run \u2014 the replay guard rejects reuse and a repeated stmtHash would hit a warm slot and understate the write",
+    "storage_slot": "cold on every run"
+  },
+  "commits": {
+    "ehealth-zkp-prover": "0c7b5b82aac9b19c4f9607ba96cae56f4137f6f4",
+    "ehealth-evm": "ac1440756ca023a75fadabfb8c711adbb5e62641",
+    "mfssia-ehealth": "d3a23eecf18ca1b8e2210eba712058250bf1075b",
+    "ehealth-hospital-api": "dd464f8be5d1c0ba0a19c8d9a1673dc77d23c589",
+    "ehealth-governance-demo": "515cd5e278c939060f39fc705bd28f572f2c0852",
+    "ehealth-evaluation": "1dab6a7169f58ee40cdc75b7a82732fc4fed8157"
+  },
+  "images": {
+    "evm": "ghcr.io/medalex/ehealth-evm@sha256:62bbc56adb3db573dc43f32190140e85a51fae4b40c38bfbec6e28f2106bf322",
+    "mfssia-ehealth": "ghcr.io/medalex/mfssia-ehealth@sha256:1ea191a755c92fcf5a733193d5ff704e9a6a4dbb1be0bd6c2c434440c259793f",
+    "zkp-prover": "ghcr.io/medalex/ehealth-zkp-prover@sha256:92aaf5e6bbaa610be466ef6f6b33707d172b3891ebf06793c5f7e88d2df48e4a",
+    "hospital-api": "ghcr.io/medalex/ehealth-hospital-api@sha256:4a5c0b574b1875daff0ec9cf8514d37b0be8d0a1a288580a4c1c3589aa58d22f"
+  },
+  "marginal_public_input_binding": {
+    "classA_hash_only": 2295,
+    "classC": 3106,
+    "total": 5401,
+    "percent_of_full_path": 1.138,
+    "including_classA_SLOAD": {
+      "total": 10621,
+      "percent": 2.238,
+      "caveat": "the SLOAD of governanceVectorHash is counted here, but the decision is stamped with that hash regardless, so the pure cost of CHECKING is the smaller figure"
     }
   }
 }

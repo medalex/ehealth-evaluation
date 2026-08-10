@@ -1,0 +1,14 @@
+component,description,mean,min,max
+intrinsic,intrinsic transaction cost,21000,21000,21000
+calldata,calldata: 996 B (528 zero / 468 non-zero),9589.2,9576,9612
+pairing,Groth16 pairing check,338596,338596,338596
+classAread,CLASS A: governanceVectorHash SLOAD (needed by the write regardless),5220,5220,5220
+classAhash,CLASS A: keccak over the 16 governance values + compare,2295,2295,2295
+classC,CLASS C: issuance window + approved validFor lookup,3106,3106,3106
+call,CALL overhead into the registry,5832,5832,5832
+store,"registry SSTORE (COLD slot, fresh stmtHash)",86829,86829,86829
+evt,DecisionRecorded event (incl. governanceVectorHash),1730,1730,1730
+residual,"unattributed (dispatch, calldata decode, outer requires)",360.0,,
+TOTAL_production,measured verifyAndRecord gasUsed (uninstrumented),474557.2,474544,474580
+TOTAL_instrumented,same tx through the gasleft()-instrumented probe,478086.2,478073,478109
+instrumentation_overhead,probe total minus production total,3529,3529,3529
