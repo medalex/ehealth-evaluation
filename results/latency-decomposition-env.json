@@ -1,0 +1,61 @@
+{
+  "note": "Provenance for results/latency-decomposition.csv. One execution set, no merged rows. WALL-CLOCK figures: unlike gas these do NOT transfer to another machine.",
+  "at": "2026-08-10T09:03:39.056494+00:00",
+  "host": {
+    "os": "macOS-26.5.2-arm64-arm-64bit",
+    "cpu": "Apple M1 Pro",
+    "cores": 10,
+    "memory_bytes": 17179869184,
+    "docker": "Docker Desktop, containers on linux/arm64 (native)",
+    "note": "single machine; all services and the client on the same host"
+  },
+  "runs": {
+    "per_phase": 16,
+    "reported": "runs 2-16 as steady state; run 1 reported separately as 'first'"
+  },
+  "instrumentation": {
+    "method": "timers inside the real callers, in probe builds of zkp-prover, hospital-api and pharmacy-api; one log line per request keyed by workflowId",
+    "prover": "fullProve() split into wtns.calculate + groth16.prove so the two can be attributed; PROBE BUILD ONLY, not the released image",
+    "distortion": "both phases run on the same clean stack: production images first, then the three probe images. Steady-state MEDIANS: issuance 1865.8 -> 1869.6 (+3.8 ms), pharmacy verify 413.6 -> 405.3 (-8.3), dispense 1498.0 -> 1491.3 (-6.7). The instrumentation cost is below the run-to-run noise floor; the uninstrumented MEAN is higher only because that phase contained two cold outliers (sd 263 vs 36)."
+  },
+  "contribution_slice": {
+    "issuance": {
+      "witness": 127.9,
+      "prove": 1632.2,
+      "total": 1760.1,
+      "of": 1871.3,
+      "percent": 94.1
+    },
+    "pharmacy_verify": {
+      "onchain": 348.3,
+      "of": 408.2,
+      "percent": 85.3
+    },
+    "dispense_record": {
+      "onchain": 1427.2,
+      "of": 1491.3,
+      "percent": 95.7
+    },
+    "note": "on-chain verification is NOT part of the issuance path \u2014 hospital-api makes no chain call; it belongs to the pharmacy actions"
+  },
+  "findings": {
+    "proving_dominates_issuance": "prove alone is 87.2% of end-to-end issuance; witness+prove 94.1%. Plumbing is 110.7 ms (5.9%).",
+    "dkg_is_small": "all eight mfssia/SPARQL calls together are 93.5 ms (5.0%); the largest single source is the physician-access gate at 25.0 ms",
+    "onchain_write_is_mostly_round_trip": "evm /verify-and-record is 1427.2 ms versus 348.3 ms for /verify, which runs the SAME pairing check. The 1078.9 ms difference (76% of the call) is transaction submission, mining and receipt polling on ganache \u2014 a demonstrator artifact, not cryptography.",
+    "cold_first_run": "run 1 issuance 2563 ms vs 1871 steady (+692). Cold everywhere: prove +224, DKG +160, local DB +85, HTTP hops +150, witness +63 \u2014 .NET JIT and connection pools, snarkjs/WASM warm-up, DKG cache."
+  },
+  "commits": {
+    "ehealth-zkp-prover": "0c7b5b82aac9b19c4f9607ba96cae56f4137f6f4",
+    "ehealth-evm": "ac1440756ca023a75fadabfb8c711adbb5e62641",
+    "mfssia-ehealth": "d3a23eecf18ca1b8e2210eba712058250bf1075b",
+    "ehealth-hospital-api": "dd464f8be5d1c0ba0a19c8d9a1673dc77d23c589",
+    "ehealth-pharmacy-api": "7221865b32e87399a5c3b5856a10216029be2911",
+    "ehealth-governance-demo": "515cd5e278c939060f39fc705bd28f572f2c0852",
+    "ehealth-evaluation": "54e1057156b588ae9f5572e024779a74b6bc374d"
+  },
+  "probe_branches": {
+    "ehealth-zkp-prover": "probe/latency-instrumentation",
+    "ehealth-hospital-api": "probe/latency-instrumentation",
+    "ehealth-pharmacy-api": "probe/latency-instrumentation"
+  }
+}
