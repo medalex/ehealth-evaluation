@@ -3,7 +3,7 @@
 // PASS | FAIL | BLOCKED | SKIP. Two consumers share this: run.mjs (writes the CSV, used by
 // the container) and correctness.test.mjs (vitest + Allure report).
 
-import { SEED, hospital, pharmacy, mfssia, dao, voteToQuorum, ensureConsentAnchored } from '../lib/api.mjs';
+import { SEED, hospital, pharmacy, mfssia, dao, lab, patient, voteToQuorum, ensureConsentAnchored } from '../lib/api.mjs';
 
 const HOSPITAL_ORG = 'hospital-1';
 const uid = () => Number(String(Date.now()).slice(-9)) + Math.floor(Math.random() * 1000);
@@ -29,6 +29,35 @@ async function pharmacyVerify(body, drugId, drugName) {
   });
   const v = await pharmacy.verify(recv.body?.id);
   return v.body?.verified === true;
+}
+
+// Shared precondition: the patient has an eGFR reading committed in the MFSSIA lab record.
+// Needed by any scenario that publishes an eGFR policy for the prescribed drug.
+let egfrOk = null;
+async function ensureEgfrMeasurement() {
+  if (egfrOk !== null) return egfrOk;
+  const has = async () => {
+    const r = await mfssia.labRecord(SEED.patient);
+    const m = r.body?.data?.measurements ?? r.body?.measurements ?? [];
+    return Array.isArray(m) && m.some((x) => String(x.metric ?? '').toLowerCase().trim() === 'egfr');
+  };
+  if (await has()) { egfrOk = true; return true; }
+
+  // lab-api gates writes on the patient's consent to lab-1, exactly as it gates hospital-1.
+  await patient.grantConsent({ patientId: SEED.patient, organizationId: 'lab-1' });
+  await lab.post({
+    patientId: SEED.patient, metric: 'eGFR', loincCode: '33914-3', value: 90,
+    unit: 'mL/min/1.73m²', measuredAt: new Date().toISOString(), measuredBy: 'lab-1',
+  });
+
+  console.log('[setup] waiting for the eGFR reading to anchor into the MFSSIA lab record...');
+  const deadline = Date.now() + ANCHOR_TIMEOUT_MS;
+  while (Date.now() < deadline) {
+    if (await has()) { egfrOk = true; return true; }
+    await sleep(6000);
+  }
+  egfrOk = false;
+  return false;
 }
 
 // Shared precondition: consent anchored so the access gate lets issuance through.
@@ -168,6 +197,21 @@ export const SCENARIOS = [
       }
       const WINDOW = Number(process.env.FRESHNESS_WINDOW_S ?? 60);
       const drug = SEED.drug.metformin;
+
+      // The short-window policy below is a LAB policy (eGFR >= 0) — chosen because a
+      // dosage-type condition with threshold 0 would cap the dose at 0 and block issuance
+      // outright. It never blocks, it only carries deltaMax.
+      //
+      // But an applicable lab policy is no longer optional: the circuit forces the slot
+      // active (labIsActive === labApplies.out) and requires a Merkle-proved measurement, so
+      // a patient with no eGFR reading has no witness at all. Before the circuit change the
+      // prover silently dropped such a policy — which was itself the soundness bug that got
+      // fixed. Ensure the measurement exists first; eGFR 90 passes ">= 0" trivially, so the
+      // scenario still tests only the validity window.
+      if (!(await ensureEgfrMeasurement())) {
+        return { status: 'BLOCKED', expected: 'fresh ok, stale refused', actual: 'no eGFR measurement',
+          notes: 'eGFR reading never reached the MFSSIA lab record — the lab policy cannot be evaluated' };
+      }
 
       // Publish a short validity window for metformin (validFor = deltaMax). Direct publish
       // (setup), then wait until it is queryable in the DKG.

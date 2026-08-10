@@ -1,0 +1,25 @@
+id,name,expected,actual,status,notes
+C1,"baseline: registered doctor, no conflicts → PASS",PASS,PASS,PASS,
+C2,P1: credential not in registry tree → FAIL,FAIL,FAIL,PASS,"fails at the in-circuit CredValid Merkle check: witness builds, proof verifies against the key, outcome=0"
+C3,P2: allergy to the prescribed drug → FAIL,FAIL,FAIL,PASS,allergyCount=1 (slot ACTIVE); blocked by committed contraValue=1
+C4,P2: β-lactam subsumption — Penicillin allergy blocks Amoxicillin → FAIL,FAIL,FAIL,PASS,allergyCount=1 (slot ACTIVE); subsumption via committed closure contraValue=1
+C5,P2: allergy to an unrelated drug → PASS,PASS,PASS,PASS,"allergyCount=1 (slot ACTIVE); passes because the committed closure value is 0, not because the slot was skipped"
+C6,P3: dosage above the policy limit → FAIL,FAIL,FAIL,PASS,
+C7,P3: dosage within the policy limit → PASS,PASS,PASS,PASS,
+C8,P3 (lab): eGFR below threshold (20 < 30) for Metformin → FAIL,FAIL,FAIL,PASS,
+C9,P3 (lab): eGFR at/above threshold (45 >= 30) → PASS,PASS,PASS,PASS,
+C10,P3 (lab): picks the most recent result — newer 20 masks older 45 → FAIL,FAIL,FAIL,PASS,"recency selection is PROVER-SIDE (measuredAt sort), NOT a circuit constraint; the circuit only binds the chosen value to labRecordRoot"
+C11,P3 (lab): lab policy targets Metformin only — prescribing Penicillin is unaffected → PASS,PASS,PASS,PASS,
+C12,accept proof verifies against the governance verification key,accept proof verifies against the governance verification key,accept proof verifies against the governance verification key,PASS,
+C13,S6: tampering a committed public signal invalidates the proof,S6: tampering a committed public signal invalidates the proof,S6: tampering a committed public signal invalidates the proof,PASS,
+C14,S5b: forging the outcome (reject → accept) does not verify,accept) does not verify,accept) does not verify,PASS,
+C15,S7: a valid proof does not verify under a different verification key,S7: a valid proof does not verify under a different verification key,S7: a valid proof does not verify under a different verification key,PASS,
+C16,P2 attack: claiming zero allergies while the record holds a blocking one → no witness,no witness,no witness,PASS,
+C17,"P2 attack: understating the count (3 allergies, claims 1) → no witness",no witness,no witness,PASS,
+C18,P2 attack: zero-leaf path pointing at a different index than allergyCount → no witness,no witness,no witness,PASS,
+C19,"P2: a patient with no allergies still passes (count 0, zero leaf at index 0) → PASS",PASS,PASS,PASS,
+C20,P2: more allergies than N_max fails loudly instead of truncating,P2: more allergies than N_max fails loudly instead of truncating,P2: more allergies than N_max fails loudly instead of truncating,PASS,
+C21,"P3 (lab): more governed lab policies than N_LAB slots is an error, not a silent drop","P3 (lab): more governed lab policies than N_LAB slots is an error, not a silent drop","P3 (lab): more governed lab policies than N_LAB slots is an error, not a silent drop",PASS,
+C22,P3 (lab): reordering the input policies yields an identical public vector,P3 (lab): reordering the input policies yields an identical public vector,P3 (lab): reordering the input policies yields an identical public vector,PASS,
+C23,P3 (lab): a two-sided range on one metric orders canonically either way round,P3 (lab): a two-sided range on one metric orders canonically either way round,P3 (lab): a two-sided range on one metric orders canonically either way round,PASS,
+C24,P3 (lab): a blocking policy listed last still occupies a slot and blocks → FAIL,FAIL,FAIL,PASS,

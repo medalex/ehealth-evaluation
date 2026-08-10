@@ -1,0 +1,49 @@
+{
+  "note": "Provenance for results/correctness.csv and results/circuit-correctness.csv. Both files describe ONE execution of ONE stack version; rows are not merged across runs.",
+  "at": "2026-08-10T08:03:53.503365+00:00",
+  "stack": "clean bring-up (docker compose down -v && up), published ghcr images only, no local overrides",
+  "commits": {
+    "ehealth-zkp-prover": "0c7b5b82aac9b19c4f9607ba96cae56f4137f6f4",
+    "ehealth-evm": "ac1440756ca023a75fadabfb8c711adbb5e62641",
+    "mfssia-ehealth": "d3a23eecf18ca1b8e2210eba712058250bf1075b",
+    "ehealth-hospital-api": "dd464f8be5d1c0ba0a19c8d9a1673dc77d23c589",
+    "ehealth-governance-demo": "515cd5e278c939060f39fc705bd28f572f2c0852",
+    "ehealth-evaluation": "f84e59e6d171c52eea35fbcd5049515c06f02029"
+  },
+  "images": {
+    "evm": "ghcr.io/medalex/ehealth-evm@sha256:62bbc56adb3db573dc43f32190140e85a51fae4b40c38bfbec6e28f2106bf322",
+    "mfssia-ehealth": "ghcr.io/medalex/mfssia-ehealth@sha256:1ea191a755c92fcf5a733193d5ff704e9a6a4dbb1be0bd6c2c434440c259793f",
+    "zkp-prover": "ghcr.io/medalex/ehealth-zkp-prover@sha256:92aaf5e6bbaa610be466ef6f6b33707d172b3891ebf06793c5f7e88d2df48e4a",
+    "hospital-api": "ghcr.io/medalex/ehealth-hospital-api@sha256:4a5c0b574b1875daff0ec9cf8514d37b0be8d0a1a288580a4c1c3589aa58d22f",
+    "patient-api": "ghcr.io/medalex/ehealth-patient-api@sha256:c0ec5b0585f4fe0d51452468146c53b6c452fbcaf2e4953d055b2c525d871e68",
+    "lab-api": "ghcr.io/medalex/ehealth-lab-api@sha256:dee6ea9fddab8909b0829d03056693bb235235716c1e020fe5c8b23bfca86034",
+    "pharmacy-api": "ghcr.io/medalex/ehealth-pharmacy-api@sha256:cf5cde77c678724e5ac72884fa5d3d4247e43b3c00e7cf824c6394720254e836",
+    "dkg-node": "ghcr.io/medalex/dkg-node@sha256:b7b2b7b322f2e6badaf5c4fb1d5df44b4e81b8d565564de185c187c949a4f9fc"
+  },
+  "artifact_gate": {
+    "checked_before_running": true,
+    "nPublic": 23,
+    "constraints": 15347,
+    "constraints_source": "recompiled circuits/src at ehealth-zkp-prover 0c7b5b8 with circom 2.1.6",
+    "container_artifacts_match_commit": [
+      "circuit_final.zkey",
+      "prescription_validation_poseidon_merkle.wasm",
+      "verification_key.json"
+    ]
+  },
+  "flags": {
+    "RUN_FRESHNESS": "1"
+  },
+  "suites": {
+    "circuit_level": {
+      "file": "circuit-correctness.csv",
+      "runner": "jest (ehealth-zkp-prover/test/prover.e2e-spec.ts)",
+      "count": 24
+    },
+    "system_level": {
+      "file": "correctness.csv",
+      "runner": "bench-correctness/run.mjs",
+      "count": 8
+    }
+  }
+}
