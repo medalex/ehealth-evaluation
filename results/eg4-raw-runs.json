@@ -1,0 +1,868 @@
+{
+  "runs": [
+    {
+      "run": 0,
+      "workflowId": 50000,
+      "prescriptionId": "e0b13be8-4af2-4b45-9cc1-5e67d29e42d9",
+      "flowA": {
+        "t0_client_send": 314480478.776791,
+        "t_end_client_recv": 314492551.406541,
+        "total_ms": 12072.636542022228,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9606.8,
+          "t2_witness_complete_ms": 158.1,
+          "t3_prove_complete_ms": 1969.3,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 147.4,
+          "terminology": 1.3,
+          "mfssia_lab": 51.8,
+          "bridges": 9334.8,
+          "mfssia_policies": 29.4,
+          "mfssia_credential": 5.4,
+          "mfssia_patient_record": 34.0,
+          "mfssia_contraindication": 2.7
+        },
+        "local_db_ms": 102.2,
+        "http_hospital_to_prover_ms": 95.59999999999991,
+        "http_client_to_hospital_ms": 124.83654202222897,
+        "hospital_internal_total_ms": 11947.8,
+        "hospital_residual_ms": 15.9,
+        "contribution_slice_ms": 2127.4,
+        "plumbing_ms": 9945.236542022229
+      },
+      "flowB": {
+        "receive_ms": 164.13233298063278,
+        "verify": {
+          "total_ms": 586.5008749961853,
+          "replay_check_ms": 16.331,
+          "governance_pinning_ms": 97.6,
+          "freshness_check_ms": 0.247,
+          "onchain_verify_ms": 407.5,
+          "sketch_contribution_ms": 16.578,
+          "onchain_contribution_ms": 407.5,
+          "plumbing_ms": 162.42287499618533
+        },
+        "dispense": {
+          "total_ms": 1600.149249970913,
+          "governance_pinning_ms": 55.6,
+          "freshness_check_ms": 0.041,
+          "onchain_record_ms": 1507.7,
+          "plumbing_ms": 92.40824997091295
+        }
+      }
+    },
+    {
+      "run": 1,
+      "workflowId": 50001,
+      "prescriptionId": "b90a000d-3a47-4569-b248-31e27fe0e002",
+      "flowA": {
+        "t0_client_send": 314494903.189541,
+        "t_end_client_recv": 314506196.304,
+        "total_ms": 11293.117959022522,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9404.699999999999,
+          "t2_witness_complete_ms": 125.9,
+          "t3_prove_complete_ms": 1727.1,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 28.4,
+          "terminology": 0.0,
+          "mfssia_lab": 27.8,
+          "bridges": 9278.9,
+          "mfssia_policies": 27.5,
+          "mfssia_credential": 4.5,
+          "mfssia_patient_record": 36.4,
+          "mfssia_contraindication": 1.2
+        },
+        "local_db_ms": 9.1,
+        "http_hospital_to_prover_ms": 9.099999999999909,
+        "http_client_to_hospital_ms": 16.01795902252161,
+        "hospital_internal_total_ms": 11277.1,
+        "hospital_residual_ms": 1.0,
+        "contribution_slice_ms": 1853.0,
+        "plumbing_ms": 9440.117959022522
+      },
+      "flowB": {
+        "receive_ms": 20.26358300447464,
+        "verify": {
+          "total_ms": 465.8744159936905,
+          "replay_check_ms": 1.105,
+          "governance_pinning_ms": 59.7,
+          "freshness_check_ms": 0.029,
+          "onchain_verify_ms": 393.5,
+          "sketch_contribution_ms": 1.134,
+          "onchain_contribution_ms": 393.5,
+          "plumbing_ms": 71.24041599369048
+        },
+        "dispense": {
+          "total_ms": 1615.5275419950485,
+          "governance_pinning_ms": 63.8,
+          "freshness_check_ms": 0.041,
+          "onchain_record_ms": 1525.3,
+          "plumbing_ms": 90.18654199504863
+        }
+      }
+    },
+    {
+      "run": 2,
+      "workflowId": 50002,
+      "prescriptionId": "4542ef13-5f26-4b5d-b122-885c823bba43",
+      "flowA": {
+        "t0_client_send": 314508298.120125,
+        "t_end_client_recv": 314519623.472458,
+        "total_ms": 11325.35504102707,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9376.800000000001,
+          "t2_witness_complete_ms": 123.3,
+          "t3_prove_complete_ms": 1789.4,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 30.6,
+          "terminology": 0.0,
+          "mfssia_lab": 24.0,
+          "bridges": 9273.1,
+          "mfssia_policies": 21.4,
+          "mfssia_credential": 2.2,
+          "mfssia_patient_record": 24.4,
+          "mfssia_contraindication": 1.1
+        },
+        "local_db_ms": 10.4,
+        "http_hospital_to_prover_ms": 9.700000000000045,
+        "http_client_to_hospital_ms": 13.655041027068364,
+        "hospital_internal_total_ms": 11311.7,
+        "hospital_residual_ms": 2.0,
+        "contribution_slice_ms": 1912.7,
+        "plumbing_ms": 9412.655041027068
+      },
+      "flowB": {
+        "receive_ms": 20.939917027950287,
+        "verify": {
+          "total_ms": 623.0002920031548,
+          "replay_check_ms": 0.626,
+          "governance_pinning_ms": 106.6,
+          "freshness_check_ms": 0.111,
+          "onchain_verify_ms": 489.7,
+          "sketch_contribution_ms": 0.737,
+          "onchain_contribution_ms": 489.7,
+          "plumbing_ms": 132.56329200315474
+        },
+        "dispense": {
+          "total_ms": 1821.155874967575,
+          "governance_pinning_ms": 77.5,
+          "freshness_check_ms": 0.039,
+          "onchain_record_ms": 1675.3,
+          "plumbing_ms": 145.81687496757513
+        }
+      }
+    },
+    {
+      "run": 3,
+      "workflowId": 50003,
+      "prescriptionId": "f7325d0b-bc71-4016-9858-3db0d8a8ded9",
+      "flowA": {
+        "t0_client_send": 314522089.310833,
+        "t_end_client_recv": 314533559.120416,
+        "total_ms": 11469.812292039394,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9495.7,
+          "t2_witness_complete_ms": 166.5,
+          "t3_prove_complete_ms": 1770.5,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 36.1,
+          "terminology": 0.1,
+          "mfssia_lab": 30.8,
+          "bridges": 9351.7,
+          "mfssia_policies": 33.1,
+          "mfssia_credential": 7.9,
+          "mfssia_patient_record": 34.7,
+          "mfssia_contraindication": 1.3
+        },
+        "local_db_ms": 9.600000000000001,
+        "http_hospital_to_prover_ms": 16.200000000000045,
+        "http_client_to_hospital_ms": 9.912292039394742,
+        "hospital_internal_total_ms": 11459.9,
+        "hospital_residual_ms": 1.4,
+        "contribution_slice_ms": 1937.0,
+        "plumbing_ms": 9532.812292039394
+      },
+      "flowB": {
+        "receive_ms": 19.43470799922943,
+        "verify": {
+          "total_ms": 474.64541697502136,
+          "replay_check_ms": 0.603,
+          "governance_pinning_ms": 62.2,
+          "freshness_check_ms": 0.057,
+          "onchain_verify_ms": 399.5,
+          "sketch_contribution_ms": 0.66,
+          "onchain_contribution_ms": 399.5,
+          "plumbing_ms": 74.48541697502134
+        },
+        "dispense": {
+          "total_ms": 1521.6766669750214,
+          "governance_pinning_ms": 45.3,
+          "freshness_check_ms": 0.025,
+          "onchain_record_ms": 1455.1,
+          "plumbing_ms": 66.55166697502136
+        }
+      }
+    },
+    {
+      "run": 4,
+      "workflowId": 50004,
+      "prescriptionId": "53e3924e-746e-4929-adfe-64584d2717c6",
+      "flowA": {
+        "t0_client_send": 314535575.074916,
+        "t_end_client_recv": 314546863.175083,
+        "total_ms": 11288.100749969482,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9403.800000000001,
+          "t2_witness_complete_ms": 159.1,
+          "t3_prove_complete_ms": 1696.0,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 29.5,
+          "terminology": 0.0,
+          "mfssia_lab": 14.6,
+          "bridges": 9295.7,
+          "mfssia_policies": 29.6,
+          "mfssia_credential": 4.2,
+          "mfssia_patient_record": 28.9,
+          "mfssia_contraindication": 1.3
+        },
+        "local_db_ms": 7.4,
+        "http_hospital_to_prover_ms": 15.200000000000045,
+        "http_client_to_hospital_ms": 6.3007499694831495,
+        "hospital_internal_total_ms": 11281.8,
+        "hospital_residual_ms": 0.4,
+        "contribution_slice_ms": 1855.1,
+        "plumbing_ms": 9433.000749969482
+      },
+      "flowB": {
+        "receive_ms": 10.897500038146973,
+        "verify": {
+          "total_ms": 455.0520420074463,
+          "replay_check_ms": 0.357,
+          "governance_pinning_ms": 64.0,
+          "freshness_check_ms": 0.066,
+          "onchain_verify_ms": 380.2,
+          "sketch_contribution_ms": 0.423,
+          "onchain_contribution_ms": 380.2,
+          "plumbing_ms": 74.4290420074463
+        },
+        "dispense": {
+          "total_ms": 1551.600665986538,
+          "governance_pinning_ms": 62.2,
+          "freshness_check_ms": 0.053,
+          "onchain_record_ms": 1476.7,
+          "plumbing_ms": 74.84766598653778
+        }
+      }
+    },
+    {
+      "run": 5,
+      "workflowId": 50005,
+      "prescriptionId": "ff830c64-f1d4-4c6a-9ebe-cc3d00e73c07",
+      "flowA": {
+        "t0_client_send": 314548880.801041,
+        "t_end_client_recv": 314560190.598708,
+        "total_ms": 11309.802083969116,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9426.400000000001,
+          "t2_witness_complete_ms": 167.6,
+          "t3_prove_complete_ms": 1680.7,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 32.6,
+          "terminology": 0.0,
+          "mfssia_lab": 36.6,
+          "bridges": 9285.7,
+          "mfssia_policies": 37.1,
+          "mfssia_credential": 4.1,
+          "mfssia_patient_record": 29.2,
+          "mfssia_contraindication": 1.1
+        },
+        "local_db_ms": 8.4,
+        "http_hospital_to_prover_ms": 10.799999999999955,
+        "http_client_to_hospital_ms": 14.602083969115483,
+        "hospital_internal_total_ms": 11295.2,
+        "hospital_residual_ms": 1.4,
+        "contribution_slice_ms": 1848.3,
+        "plumbing_ms": 9461.502083969117
+      },
+      "flowB": {
+        "receive_ms": 18.8349170088768,
+        "verify": {
+          "total_ms": 476.1547909975052,
+          "replay_check_ms": 0.694,
+          "governance_pinning_ms": 60.3,
+          "freshness_check_ms": 0.225,
+          "onchain_verify_ms": 400.9,
+          "sketch_contribution_ms": 0.9189999999999999,
+          "onchain_contribution_ms": 400.9,
+          "plumbing_ms": 74.33579099750523
+        },
+        "dispense": {
+          "total_ms": 1561.6896250247955,
+          "governance_pinning_ms": 54.3,
+          "freshness_check_ms": 0.04,
+          "onchain_record_ms": 1469.4,
+          "plumbing_ms": 92.24962502479548
+        }
+      }
+    },
+    {
+      "run": 6,
+      "workflowId": 50006,
+      "prescriptionId": "8720eb07-3293-4184-8a8a-924f74d7822f",
+      "flowA": {
+        "t0_client_send": 314562247.536791,
+        "t_end_client_recv": 314573569.744583,
+        "total_ms": 11322.208958983421,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9394.7,
+          "t2_witness_complete_ms": 157.1,
+          "t3_prove_complete_ms": 1724.8,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 28.1,
+          "terminology": 0.0,
+          "mfssia_lab": 22.3,
+          "bridges": 9276.6,
+          "mfssia_policies": 23.1,
+          "mfssia_credential": 3.1,
+          "mfssia_patient_record": 36.2,
+          "mfssia_contraindication": 5.3
+        },
+        "local_db_ms": 10.4,
+        "http_hospital_to_prover_ms": 15.900000000000091,
+        "http_client_to_hospital_ms": 17.208958983421326,
+        "hospital_internal_total_ms": 11305.0,
+        "hospital_residual_ms": 2.0,
+        "contribution_slice_ms": 1881.8999999999999,
+        "plumbing_ms": 9440.308958983422
+      },
+      "flowB": {
+        "receive_ms": 21.612583994865417,
+        "verify": {
+          "total_ms": 482.12179201841354,
+          "replay_check_ms": 0.626,
+          "governance_pinning_ms": 73.8,
+          "freshness_check_ms": 0.063,
+          "onchain_verify_ms": 395.9,
+          "sketch_contribution_ms": 0.6890000000000001,
+          "onchain_contribution_ms": 395.9,
+          "plumbing_ms": 85.53279201841355
+        },
+        "dispense": {
+          "total_ms": 1574.7459590435028,
+          "governance_pinning_ms": 63.9,
+          "freshness_check_ms": 0.037,
+          "onchain_record_ms": 1488.1,
+          "plumbing_ms": 86.60895904350286
+        }
+      }
+    },
+    {
+      "run": 7,
+      "workflowId": 50007,
+      "prescriptionId": "3c741d68-b32a-4740-bee9-f42ef0e2f312",
+      "flowA": {
+        "t0_client_send": 314575648.38975,
+        "t_end_client_recv": 314587031.895458,
+        "total_ms": 11383.508166015148,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9464.0,
+          "t2_witness_complete_ms": 191.0,
+          "t3_prove_complete_ms": 1691.1,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 39.8,
+          "terminology": 0.0,
+          "mfssia_lab": 28.3,
+          "bridges": 9315.4,
+          "mfssia_policies": 36.1,
+          "mfssia_credential": 3.5,
+          "mfssia_patient_record": 39.3,
+          "mfssia_contraindication": 1.6
+        },
+        "local_db_ms": 6.6,
+        "http_hospital_to_prover_ms": 19.600000000000136,
+        "http_client_to_hospital_ms": 9.70816601514889,
+        "hospital_internal_total_ms": 11373.8,
+        "hospital_residual_ms": 1.2,
+        "contribution_slice_ms": 1882.1,
+        "plumbing_ms": 9501.408166015148
+      },
+      "flowB": {
+        "receive_ms": 16.34299999475479,
+        "verify": {
+          "total_ms": 468.1915830373764,
+          "replay_check_ms": 0.375,
+          "governance_pinning_ms": 73.0,
+          "freshness_check_ms": 0.028,
+          "onchain_verify_ms": 385.0,
+          "sketch_contribution_ms": 0.403,
+          "onchain_contribution_ms": 385.0,
+          "plumbing_ms": 82.78858303737638
+        },
+        "dispense": {
+          "total_ms": 1551.127041041851,
+          "governance_pinning_ms": 39.4,
+          "freshness_check_ms": 0.018,
+          "onchain_record_ms": 1498.3,
+          "plumbing_ms": 52.80904104185106
+        }
+      }
+    },
+    {
+      "run": 8,
+      "workflowId": 50008,
+      "prescriptionId": "bb86e33b-746d-4958-b1ac-890b997872ed",
+      "flowA": {
+        "t0_client_send": 314589067.814,
+        "t_end_client_recv": 314600230.707458,
+        "total_ms": 11162.90204101801,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9388.5,
+          "t2_witness_complete_ms": 122.3,
+          "t3_prove_complete_ms": 1631.7,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 27.9,
+          "terminology": 0.0,
+          "mfssia_lab": 26.2,
+          "bridges": 9266.9,
+          "mfssia_policies": 35.7,
+          "mfssia_credential": 4.2,
+          "mfssia_patient_record": 26.4,
+          "mfssia_contraindication": 1.2
+        },
+        "local_db_ms": 6.1,
+        "http_hospital_to_prover_ms": 6.0,
+        "http_client_to_hospital_ms": 7.902041018009186,
+        "hospital_internal_total_ms": 11155.0,
+        "hospital_residual_ms": 0.3,
+        "contribution_slice_ms": 1754.0,
+        "plumbing_ms": 9408.90204101801
+      },
+      "flowB": {
+        "receive_ms": 9.812542021274567,
+        "verify": {
+          "total_ms": 431.85812497138977,
+          "replay_check_ms": 0.268,
+          "governance_pinning_ms": 61.0,
+          "freshness_check_ms": 0.036,
+          "onchain_verify_ms": 359.0,
+          "sketch_contribution_ms": 0.304,
+          "onchain_contribution_ms": 359.0,
+          "plumbing_ms": 72.5541249713898
+        },
+        "dispense": {
+          "total_ms": 1511.9404579997063,
+          "governance_pinning_ms": 48.9,
+          "freshness_check_ms": 0.015,
+          "onchain_record_ms": 1444.3,
+          "plumbing_ms": 67.62545799970621
+        }
+      }
+    },
+    {
+      "run": 9,
+      "workflowId": 50009,
+      "prescriptionId": "da025607-9e5b-427f-8e4f-dc064c655407",
+      "flowA": {
+        "t0_client_send": 314602184.55825,
+        "t_end_client_recv": 314613366.452041,
+        "total_ms": 11181.894500017166,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9344.2,
+          "t2_witness_complete_ms": 125.3,
+          "t3_prove_complete_ms": 1694.9,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 37.5,
+          "terminology": 0.0,
+          "mfssia_lab": 24.1,
+          "bridges": 9226.1,
+          "mfssia_policies": 26.7,
+          "mfssia_credential": 2.6,
+          "mfssia_patient_record": 26.0,
+          "mfssia_contraindication": 1.2
+        },
+        "local_db_ms": 6.8999999999999995,
+        "http_hospital_to_prover_ms": 4.899999999999864,
+        "http_client_to_hospital_ms": 5.394500017166138,
+        "hospital_internal_total_ms": 11176.5,
+        "hospital_residual_ms": 0.3,
+        "contribution_slice_ms": 1820.2,
+        "plumbing_ms": 9361.694500017165
+      },
+      "flowB": {
+        "receive_ms": 6.78300005197525,
+        "verify": {
+          "total_ms": 437.22520899772644,
+          "replay_check_ms": 0.289,
+          "governance_pinning_ms": 63.1,
+          "freshness_check_ms": 0.091,
+          "onchain_verify_ms": 359.8,
+          "sketch_contribution_ms": 0.38,
+          "onchain_contribution_ms": 359.8,
+          "plumbing_ms": 77.04520899772643
+        },
+        "dispense": {
+          "total_ms": 1611.8617910146713,
+          "governance_pinning_ms": 53.9,
+          "freshness_check_ms": 0.017,
+          "onchain_record_ms": 1538.6,
+          "plumbing_ms": 73.24479101467136
+        }
+      }
+    },
+    {
+      "run": 10,
+      "workflowId": 50010,
+      "prescriptionId": "fc7734a9-40e6-4c88-a32f-c57b09e1f3ec",
+      "flowA": {
+        "t0_client_send": 314615422.417125,
+        "t_end_client_recv": 314626687.479833,
+        "total_ms": 11265.065750002861,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9421.5,
+          "t2_witness_complete_ms": 172.8,
+          "t3_prove_complete_ms": 1643.0,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 60.2,
+          "terminology": 0.0,
+          "mfssia_lab": 39.2,
+          "bridges": 9269.2,
+          "mfssia_policies": 23.0,
+          "mfssia_credential": 4.2,
+          "mfssia_patient_record": 24.6,
+          "mfssia_contraindication": 1.1
+        },
+        "local_db_ms": 8.4,
+        "http_hospital_to_prover_ms": 11.299999999999955,
+        "http_client_to_hospital_ms": 7.2657500028617505,
+        "hospital_internal_total_ms": 11257.8,
+        "hospital_residual_ms": 0.9,
+        "contribution_slice_ms": 1815.8,
+        "plumbing_ms": 9449.265750002862
+      },
+      "flowB": {
+        "receive_ms": 17.64104199409485,
+        "verify": {
+          "total_ms": 463.7342920303345,
+          "replay_check_ms": 0.478,
+          "governance_pinning_ms": 55.6,
+          "freshness_check_ms": 0.052,
+          "onchain_verify_ms": 393.9,
+          "sketch_contribution_ms": 0.53,
+          "onchain_contribution_ms": 393.9,
+          "plumbing_ms": 69.30429203033452
+        },
+        "dispense": {
+          "total_ms": 1512.7587920427322,
+          "governance_pinning_ms": 51.3,
+          "freshness_check_ms": 0.01,
+          "onchain_record_ms": 1442.7,
+          "plumbing_ms": 70.0487920427322
+        }
+      }
+    },
+    {
+      "run": 11,
+      "workflowId": 50011,
+      "prescriptionId": "4f010528-b25b-4d5a-8f4d-dfe83f7e70f8",
+      "flowA": {
+        "t0_client_send": 314628681.791375,
+        "t_end_client_recv": 314639822.821541,
+        "total_ms": 11141.03250002861,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9330.4,
+          "t2_witness_complete_ms": 128.9,
+          "t3_prove_complete_ms": 1662.5,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 25.9,
+          "terminology": 0.0,
+          "mfssia_lab": 24.0,
+          "bridges": 9229.8,
+          "mfssia_policies": 21.5,
+          "mfssia_credential": 4.1,
+          "mfssia_patient_record": 24.1,
+          "mfssia_contraindication": 1.0
+        },
+        "local_db_ms": 5.9,
+        "http_hospital_to_prover_ms": 5.899999999999864,
+        "http_client_to_hospital_ms": 7.132500028610593,
+        "hospital_internal_total_ms": 11133.9,
+        "hospital_residual_ms": 0.4,
+        "contribution_slice_ms": 1791.4,
+        "plumbing_ms": 9349.63250002861
+      },
+      "flowB": {
+        "receive_ms": 10.19129204750061,
+        "verify": {
+          "total_ms": 432.9686250090599,
+          "replay_check_ms": 0.341,
+          "governance_pinning_ms": 57.1,
+          "freshness_check_ms": 0.036,
+          "onchain_verify_ms": 368.1,
+          "sketch_contribution_ms": 0.377,
+          "onchain_contribution_ms": 368.1,
+          "plumbing_ms": 64.49162500905987
+        },
+        "dispense": {
+          "total_ms": 1592.4311670064926,
+          "governance_pinning_ms": 67.3,
+          "freshness_check_ms": 0.035,
+          "onchain_record_ms": 1510.3,
+          "plumbing_ms": 82.09616700649258
+        }
+      }
+    },
+    {
+      "run": 12,
+      "workflowId": 50012,
+      "prescriptionId": "f56bd30a-ad9a-456c-a6c5-80267c520443",
+      "flowA": {
+        "t0_client_send": 314641859.317125,
+        "t_end_client_recv": 314653080.976875,
+        "total_ms": 11221.662374973297,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9379.2,
+          "t2_witness_complete_ms": 167.5,
+          "t3_prove_complete_ms": 1644.5,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 25.7,
+          "terminology": 0.0,
+          "mfssia_lab": 25.8,
+          "bridges": 9276.1,
+          "mfssia_policies": 24.0,
+          "mfssia_credential": 4.0,
+          "mfssia_patient_record": 22.5,
+          "mfssia_contraindication": 1.1
+        },
+        "local_db_ms": 9.5,
+        "http_hospital_to_prover_ms": 10.400000000000091,
+        "http_client_to_hospital_ms": 7.762374973297483,
+        "hospital_internal_total_ms": 11213.9,
+        "hospital_residual_ms": 2.8,
+        "contribution_slice_ms": 1812.0,
+        "plumbing_ms": 9409.662374973297
+      },
+      "flowB": {
+        "receive_ms": 32.99933397769928,
+        "verify": {
+          "total_ms": 449.41570895910263,
+          "replay_check_ms": 1.155,
+          "governance_pinning_ms": 64.9,
+          "freshness_check_ms": 0.031,
+          "onchain_verify_ms": 371.6,
+          "sketch_contribution_ms": 1.186,
+          "onchain_contribution_ms": 371.6,
+          "plumbing_ms": 76.62970895910263
+        },
+        "dispense": {
+          "total_ms": 1540.5897079706192,
+          "governance_pinning_ms": 47.1,
+          "freshness_check_ms": 0.051,
+          "onchain_record_ms": 1472.2,
+          "plumbing_ms": 68.33870797061923
+        }
+      }
+    },
+    {
+      "run": 13,
+      "workflowId": 50013,
+      "prescriptionId": "75880dba-dfff-4464-84fc-19c71f8aaf1f",
+      "flowA": {
+        "t0_client_send": 314655104.14675,
+        "t_end_client_recv": 314666223.238833,
+        "total_ms": 11119.09291601181,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9357.7,
+          "t2_witness_complete_ms": 125.7,
+          "t3_prove_complete_ms": 1615.3,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 27.8,
+          "terminology": 0.0,
+          "mfssia_lab": 12.0,
+          "bridges": 9271.1,
+          "mfssia_policies": 19.1,
+          "mfssia_credential": 3.3,
+          "mfssia_patient_record": 23.3,
+          "mfssia_contraindication": 1.1
+        },
+        "local_db_ms": 6.9,
+        "http_hospital_to_prover_ms": 4.599999999999909,
+        "http_client_to_hospital_ms": 8.492916011809939,
+        "hospital_internal_total_ms": 11110.6,
+        "hospital_residual_ms": 0.3,
+        "contribution_slice_ms": 1741.0,
+        "plumbing_ms": 9378.09291601181
+      },
+      "flowB": {
+        "receive_ms": 7.293165981769562,
+        "verify": {
+          "total_ms": 418.58954095840454,
+          "replay_check_ms": 0.233,
+          "governance_pinning_ms": 55.0,
+          "freshness_check_ms": 0.01,
+          "onchain_verify_ms": 354.8,
+          "sketch_contribution_ms": 0.24300000000000002,
+          "onchain_contribution_ms": 354.8,
+          "plumbing_ms": 63.546540958404535
+        },
+        "dispense": {
+          "total_ms": 1532.1389169692993,
+          "governance_pinning_ms": 49.2,
+          "freshness_check_ms": 0.082,
+          "onchain_record_ms": 1474.1,
+          "plumbing_ms": 57.9569169692993
+        }
+      }
+    },
+    {
+      "run": 14,
+      "workflowId": 50014,
+      "prescriptionId": "8570107e-4317-4787-8116-c4c016ef25ee",
+      "flowA": {
+        "t0_client_send": 314668181.40775,
+        "t_end_client_recv": 314679710.287875,
+        "total_ms": 11528.883832991123,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9471.699999999999,
+          "t2_witness_complete_ms": 179.7,
+          "t3_prove_complete_ms": 1802.1,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 24.9,
+          "terminology": 0.0,
+          "mfssia_lab": 23.1,
+          "bridges": 9354.3,
+          "mfssia_policies": 15.4,
+          "mfssia_credential": 2.9,
+          "mfssia_patient_record": 44.0,
+          "mfssia_contraindication": 7.1
+        },
+        "local_db_ms": 7.6,
+        "http_hospital_to_prover_ms": 44.90000000000009,
+        "http_client_to_hospital_ms": 20.083832991123927,
+        "hospital_internal_total_ms": 11508.8,
+        "hospital_residual_ms": 2.9,
+        "contribution_slice_ms": 1981.8,
+        "plumbing_ms": 9547.083832991124
+      },
+      "flowB": {
+        "receive_ms": 27.256874978542328,
+        "verify": {
+          "total_ms": 467.567999958992,
+          "replay_check_ms": 0.503,
+          "governance_pinning_ms": 62.8,
+          "freshness_check_ms": 0.032,
+          "onchain_verify_ms": 393.1,
+          "sketch_contribution_ms": 0.535,
+          "onchain_contribution_ms": 393.1,
+          "plumbing_ms": 73.93299995899196
+        },
+        "dispense": {
+          "total_ms": 1619.584625005722,
+          "governance_pinning_ms": 45.1,
+          "freshness_check_ms": 0.011,
+          "onchain_record_ms": 1544.7,
+          "plumbing_ms": 74.87362500572203
+        }
+      }
+    },
+    {
+      "run": 15,
+      "workflowId": 50015,
+      "prescriptionId": "1876d892-cf9b-41df-a2da-153a4b2380cc",
+      "flowA": {
+        "t0_client_send": 314681824.813833,
+        "t_end_client_recv": 314693048.616666,
+        "total_ms": 11223.805124998093,
+        "outcome": true,
+        "boundaries": {
+          "t1_semantic_dkg_complete_ms": 9427.2,
+          "t2_witness_complete_ms": 121.0,
+          "t3_prove_complete_ms": 1656.2,
+          "t4_onchain": null
+        },
+        "dkg_per_source_ms": {
+          "access": 34.5,
+          "terminology": 0.0,
+          "mfssia_lab": 22.9,
+          "bridges": 9316.2,
+          "mfssia_policies": 25.4,
+          "mfssia_credential": 3.6,
+          "mfssia_patient_record": 23.9,
+          "mfssia_contraindication": 0.7
+        },
+        "local_db_ms": 6.800000000000001,
+        "http_hospital_to_prover_ms": 4.599999999999909,
+        "http_client_to_hospital_ms": 7.605124998091924,
+        "hospital_internal_total_ms": 11216.2,
+        "hospital_residual_ms": 0.3,
+        "contribution_slice_ms": 1777.2,
+        "plumbing_ms": 9446.605124998092
+      },
+      "flowB": {
+        "receive_ms": 9.438791036605835,
+        "verify": {
+          "total_ms": 436.12095803022385,
+          "replay_check_ms": 0.215,
+          "governance_pinning_ms": 55.4,
+          "freshness_check_ms": 0.011,
+          "onchain_verify_ms": 369.2,
+          "sketch_contribution_ms": 0.226,
+          "onchain_contribution_ms": 369.2,
+          "plumbing_ms": 66.69495803022386
+        },
+        "dispense": {
+          "total_ms": 1537.71862500906,
+          "governance_pinning_ms": 52.7,
+          "freshness_check_ms": 0.01,
+          "onchain_record_ms": 1469.2,
+          "plumbing_ms": 68.50862500905987
+        }
+      }
+    }
+  ]
+}

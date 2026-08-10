@@ -1,0 +1,27 @@
+{
+  "measurement": "EG4 end-to-end feasibility, 16 executions of each flow, canonical Metformin/eGFR>=30 running case",
+  "date": "2026-08-10",
+  "host": "Apple M1 Pro, macOS (Darwin 25.5.0), Node 20.11.0 on host; containers linux/arm64 under Docker Desktop",
+  "chain": "ganache in-process (ehealth-evm), chainId 31338",
+  "stack_state": "clean bring-up (docker compose down -v && up); consents hospital-1/lab-1/pharmacy-1 anchored; eGFR=45 reading anchored; pol:metformin-egfr (eGFR >= 30, deltaMax 7776000) DAO-approved and published; on-chain governance vector 0x5ea6f4c45c8324a4e17777aa3f9fa198d6d04f4454a62f5c81bd1308f5a9608e",
+  "released_commits": {
+    "ehealth-evaluation": "45f13ac5c4e7b184d440ad22432ddc1438f2c2b5",
+    "ehealth-zkp-prover": "0c7b5b82aac9b19c4f9607ba96cae56f4137f6f4",
+    "ehealth-evm": "ac1440756ca023a75fadabfb8c711adbb5e62641",
+    "mfssia-ehealth": "d3a23eecf18ca1b8e2210eba712058250bf1075b",
+    "ehealth-hospital-api": "dd464f8be5d1c0ba0a19c8d9a1673dc77d23c589",
+    "ehealth-pharmacy-api": "36c6ecff71e8b6a9ba4cb9bcf78c2bd397ff9335",
+    "ehealth-governance-demo": "515cd5e278c939060f39fc705bd28f572f2c0852"
+  },
+  "instrumented_images_used_for_internal_boundaries": {
+    "ehealth-zkp-prover": "probe/latency-instrumentation @ 51d736aeefe7fd487f0ccd57951721db1eaaf621",
+    "ehealth-hospital-api": "probe/latency-instrumentation @ b5af4ebb4a446727a2b2f7115f6c338765779676",
+    "ehealth-pharmacy-api": "probe/latency-instrumentation @ ee47906d3a30133be90cce0b4cf03465d1963d57",
+    "note": "t0 and t_end are client-side wall clock and are unaffected; only the internal boundaries come from these builds"
+  },
+  "boundary_mapping_actual_vs_sketch": {
+    "flowA_t4_onchain": "DOES NOT EXIST \u2014 hospital-api makes no chain call during issuance (verified: no DecisionRegistryUrl reference in PrescriptionEndpoints.cs). Issuance contribution slice is witness+prove only.",
+    "flowB_order": "replay check runs FIRST (verify endpoint, before VerifyProofOnChain); freshness check runs SECOND (inside VerifyProofOnChain, after governance pinning) \u2014 inverse of the sketch",
+    "flowB_scope": "the sketch's contribution slice (freshness+replay) excludes the on-chain verification, which is 83% of the verify call; both are reported"
+  }
+}
