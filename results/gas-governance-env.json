@@ -1,0 +1,56 @@
+{
+  "note": "Provenance for results/gas-governance.csv. One execution, one stack version, no merged rows.",
+  "at": "2026-08-10T08:36:39.028517+00:00",
+  "evm": {
+    "client": "ganache (in-process, ehealth-evm)",
+    "chainId": 31338
+  },
+  "solc": {
+    "version": "0.8.26+commit.8a97fa7a",
+    "optimizer": true,
+    "runs": 200
+  },
+  "method": {
+    "contract": "MinimalGovernance compiled from the PRODUCTION source (ehealth-evm/contracts) with production solc settings; a fresh instance per n on the same chain. The deployed production instance was not touched.",
+    "threshold_rule": "k = max(1, ceil(n * quorumPercent / 100)) \u2014 applied by ehealth-evm/index.js at deploy time; the contract only enforces 0 < k <= n",
+    "k_by_n": {
+      "3": 2,
+      "4": 3,
+      "5": 3,
+      "6": 4,
+      "7": 5
+    },
+    "settlements_per_n": 11,
+    "freshness": "fresh random policyHash per settlement, so no storage slot is warm from a previous settlement",
+    "first_settlement_separated": "the first proposal on a fresh instance writes proposals.length 0->1 and costs ~17k more; reported as *_first, excluded from *_steady"
+  },
+  "results": {
+    "propose_steady": 79964,
+    "vote_first": 77009,
+    "vote_middle": 59909,
+    "vote_threshold_crossing": 88873,
+    "settlement_steady_by_k": {
+      "2": 245847.6,
+      "3": 305758.8,
+      "4": 365667.6,
+      "5": 425578.8
+    },
+    "fit_vs_k": "settlement = 59910.2*k + 126027.7, R^2 = 1.000000",
+    "fit_vs_n": "R^2 = 0.94 \u2014 k is a step function of n, so n is the wrong regressor"
+  },
+  "findings": {
+    "per_vote_is_NOT_flat": "three tiers \u2014 first 77009, middle 59909, threshold-crossing 88873. Only the middle tier scales with k.",
+    "propose_constant_in_n": "79964 steady across n=3..7; the member set is written at construction, not per proposal",
+    "k_non_monotonic_in_n": "n=4 and n=5 both give k=3, so settlement is identical (305758.8) \u2014 cost does NOT grow from 4 to 5 members",
+    "membership_cost_is_one_off": "deploy gas +23110 per member (896345 at n=3 -> 988785 at n=7), paid once",
+    "reconciliation": "the earlier single-config figures (propose 79965 / vote 77010) are the steady-state propose and the FIRST-vote tier; they were measured on the long-lived production instance with one vote per proposal"
+  },
+  "commits": {
+    "ehealth-zkp-prover": "0c7b5b82aac9b19c4f9607ba96cae56f4137f6f4",
+    "ehealth-evm": "ac1440756ca023a75fadabfb8c711adbb5e62641",
+    "mfssia-ehealth": "d3a23eecf18ca1b8e2210eba712058250bf1075b",
+    "ehealth-hospital-api": "dd464f8be5d1c0ba0a19c8d9a1673dc77d23c589",
+    "ehealth-governance-demo": "515cd5e278c939060f39fc705bd28f572f2c0852",
+    "ehealth-evaluation": "da1c36bf866799e28884c46a3319722542b0a4b2"
+  }
+}

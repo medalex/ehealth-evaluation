@@ -13,6 +13,7 @@
     "bench:correctness": "node bench-correctness/run.mjs",
     "bench:gas": "node bench-gas/bench-gas.mjs",
     "bench:gas-decompose": "node bench-gas/decompose.mjs",
+    "bench:dao-sweep": "node bench-gas/dao-sweep.mjs",
     "bench:e2e": "node bench-e2e/bench-e2e.mjs",
     "bench:feasibility": "node bench-e2e/bench-e2e.mjs",
     "bench:dao": "node bench-dao/bench-conflict.mjs",

@@ -1,0 +1,47 @@
+n,k,quorumPercent,op,samples,mean,min,max,notes
+3,2,60,deploy,1,896345,896345,896345,one-off; +23110 per additional member — this is where membership cost lands
+3,2,60,propose_first,1,97066,97066,97066,first proposal on a fresh instance: proposals.length 0->1 is a zero-to-nonzero SSTORE
+3,2,60,propose_steady,10,79963.6,79954,79966,every later proposal; constant in n
+3,2,60,vote1,11,77008.91,76998,77010,first vote: voteCount 0->1 zero-to-nonzero SSTORE
+3,2,60,vote2_final,11,88872.91,88862,88874,"threshold-crossing: flips approved, writes isApproved, emits Approved"
+3,2,60,settlement_first,1,262926,262926,262926,includes the one-off first-proposal cost
+3,2,60,settlement_steady,10,245847.6,245838,245850,"propose + 2 votes, steady state — the figure to cite"
+4,3,60,deploy,1,919455,919455,919455,one-off; +23110 per additional member — this is where membership cost lands
+4,3,60,propose_first,1,97054,97054,97054,first proposal on a fresh instance: proposals.length 0->1 is a zero-to-nonzero SSTORE
+4,3,60,propose_steady,10,79964.8,79954,79966,every later proposal; constant in n
+4,3,60,vote1,11,77008.91,76998,77010,first vote: voteCount 0->1 zero-to-nonzero SSTORE
+4,3,60,vote2,11,59908.91,59898,59910,subsequent vote: voteCount bump only — this tier is the slope
+4,3,60,vote3_final,11,88872.91,88862,88874,"threshold-crossing: flips approved, writes isApproved, emits Approved"
+4,3,60,vote_middle_pooled,11,59908.91,59898,59910,pooled votes 2..k-1
+4,3,60,settlement_first,1,322812,322812,322812,includes the one-off first-proposal cost
+4,3,60,settlement_steady,10,305758.8,305748,305760,"propose + 3 votes, steady state — the figure to cite"
+5,3,60,deploy,1,942565,942565,942565,one-off; +23110 per additional member — this is where membership cost lands
+5,3,60,propose_first,1,97066,97066,97066,first proposal on a fresh instance: proposals.length 0->1 is a zero-to-nonzero SSTORE
+5,3,60,propose_steady,10,79964.8,79954,79966,every later proposal; constant in n
+5,3,60,vote1,11,77008.91,76998,77010,first vote: voteCount 0->1 zero-to-nonzero SSTORE
+5,3,60,vote2,11,59908.91,59898,59910,subsequent vote: voteCount bump only — this tier is the slope
+5,3,60,vote3_final,11,88872.91,88862,88874,"threshold-crossing: flips approved, writes isApproved, emits Approved"
+5,3,60,vote_middle_pooled,11,59908.91,59898,59910,pooled votes 2..k-1
+5,3,60,settlement_first,1,322824,322824,322824,includes the one-off first-proposal cost
+5,3,60,settlement_steady,10,305758.8,305748,305760,"propose + 3 votes, steady state — the figure to cite"
+6,4,60,deploy,1,965675,965675,965675,one-off; +23110 per additional member — this is where membership cost lands
+6,4,60,propose_first,1,97066,97066,97066,first proposal on a fresh instance: proposals.length 0->1 is a zero-to-nonzero SSTORE
+6,4,60,propose_steady,10,79963.6,79954,79966,every later proposal; constant in n
+6,4,60,vote1,11,77008.91,76998,77010,first vote: voteCount 0->1 zero-to-nonzero SSTORE
+6,4,60,vote2,11,59908.91,59898,59910,subsequent vote: voteCount bump only — this tier is the slope
+6,4,60,vote3,11,59908.91,59898,59910,subsequent vote: voteCount bump only — this tier is the slope
+6,4,60,vote4_final,11,88872.91,88862,88874,"threshold-crossing: flips approved, writes isApproved, emits Approved"
+6,4,60,vote_middle_pooled,22,59908.91,59898,59910,pooled votes 2..k-1
+6,4,60,settlement_first,1,382722,382722,382722,includes the one-off first-proposal cost
+6,4,60,settlement_steady,10,365667.6,365658,365670,"propose + 4 votes, steady state — the figure to cite"
+7,5,60,deploy,1,988785,988785,988785,one-off; +23110 per additional member — this is where membership cost lands
+7,5,60,propose_first,1,97066,97066,97066,first proposal on a fresh instance: proposals.length 0->1 is a zero-to-nonzero SSTORE
+7,5,60,propose_steady,10,79964.8,79954,79966,every later proposal; constant in n
+7,5,60,vote1,11,77008.91,76998,77010,first vote: voteCount 0->1 zero-to-nonzero SSTORE
+7,5,60,vote2,11,59908.91,59898,59910,subsequent vote: voteCount bump only — this tier is the slope
+7,5,60,vote3,11,59908.91,59898,59910,subsequent vote: voteCount bump only — this tier is the slope
+7,5,60,vote4,11,59908.91,59898,59910,subsequent vote: voteCount bump only — this tier is the slope
+7,5,60,vote5_final,11,88872.91,88862,88874,"threshold-crossing: flips approved, writes isApproved, emits Approved"
+7,5,60,vote_middle_pooled,33,59908.91,59898,59910,pooled votes 2..k-1
+7,5,60,settlement_first,1,442620,442620,442620,includes the one-off first-proposal cost
+7,5,60,settlement_steady,10,425578.8,425568,425580,"propose + 5 votes, steady state — the figure to cite"
